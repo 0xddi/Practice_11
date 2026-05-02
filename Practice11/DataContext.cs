@@ -23,5 +23,15 @@ public class DataContext : DbContext
         base.OnConfiguring(optionsBuilder);
     }
     
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<User>()
+            .HasMany(u => u.Notes)
+            .WithOne(n => n.User)
+            .HasForeignKey(n => n.UserId)
+            .OnDelete(DeleteBehavior.Cascade); 
+    }
+    
     public DbSet<Note> Notes => Set<Note>();
+    public DbSet<User> Users => Set<User>();
 }
